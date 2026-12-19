@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Fábrica de Cartas Mágicas</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#edf5ff;
+ color:#18365d;
+}
+header{
+ background:linear-gradient(130deg,#10264b,#286092);
+ color:white;
+ text-align:center;
+ padding:45px 15px;
+}
+header h1{font-size:35px;color:#ffe9b5}
+header p{font-family:Arial}
+nav{
+ background:white;
+ padding:15px;
+ text-align:center;
+ position:sticky;
+ top:0;
+}
+nav a{
+ color:#17365e;
+ text-decoration:none;
+ margin:8px;
+ font-family:Arial;
+ font-weight:bold;
+}
+section{
+ background:white;
+ margin:20px auto;
+ padding:22px;
+ border-radius:18px;
+ max-width:900px;
+ box-shadow:0 5px 20px #17365e12;
+}
+h2{color:#174574}
+button{
+ background:#174574;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:12px 17px;
+ margin:5px;
+ cursor:pointer;
+}
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ margin:7px 0 15px;
+ border:1px solid #cbd9e9;
+ border-radius:9px;
+ font-size:15px;
+}
+textarea{min-height:120px}
+.plantillas{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+.plantillas button{flex:1}
+#carta{
+ background:#fffdf6;
+ border:3px solid #d6bd82;
+ padding:25px;
+ min-height:300px;
+ border-radius:12px;
+ color:#243b58;
+ line-height:1.8;
+}
+#carta h2{text-align:center}
+#fotos img{
+ max-width:100px;
+ max-height:100px;
+ object-fit:cover;
+ margin:5px;
+ border-radius:8px;
+}
+footer{
+ background:#10264b;
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <p>✦ UN RINCÓN LLENO DE ILUSIÓN ✦</p>
+ <h1>🎄 La Fábrica de Cartas Mágicas</h1>
+ <p>Crea cartas únicas para los Reyes Magos y Papá Noel.</p>
+</header>
+
+<nav>
+ <a href="#crear">Crear carta</a>
+ <a href="#plantillas">Plantillas</a>
+ <a href="#deseos">Mis deseos</a>
+ <a href="#magia">Magia</a>
+ <a href="#opinion">Opiniones</a>
+</nav>
+
+<section id="crear">
+<h2>✉️ Crea tu propia carta</h2>
+
+<label>¿Para quién escribes?</label>
+<select id="destino" onchange="actualizar()">
+<option>Los Reyes Magos</option>
+<option>Papá Noel</option>
+<option>Los Reyes Magos y Papá Noel</option>
+</select>
+
+<label>Tu nombre</label>
+<input id="nombre" placeholder="Escribe tu nombre" oninput="actualizar()">
+
+<label>Tu saludo</label>
+<input id="saludo" value="Queridos Reyes Magos:" oninput="actualizar()">
+
+<label>Tu carta</label>
+<textarea id="mensaje" placeholder="Escribe aquí tus deseos..." oninput="actualizar()"></textarea>
+
+<label>Tu despedida</label>
+<input id="despedida" value="¡Muchas gracias!" oninput="actualizar()">
+
+<label>Color de la carta</label>
+<select id="color" onchange="actualizarColor()">
+<option value="#fffdf6">Dorado</option>
+<option value="#edf5ff">Azul</option>
+<option value="#fff0f0">Rojo</option>
+<option value="#eff8ee">Verde</option>
+</select>
+
+<label>Añadir imágenes</label>
+<input type="file" accept="image/*" multiple onchange="imagenes(event)">
+
+<div class="plantillas" id="fotos"></div>
+
+<h3>Vista previa</h3>
+<div id="carta">
+<h2 id="titulo">Carta para los Reyes Magos</h2>
+<p id="vSaludo">Queridos Reyes Magos:</p>
+<p id="vMensaje">Aquí aparecerá tu carta...</p>
+<p id="vDespedida">¡Muchas gracias!</p>
+<p id="vNombre"></p>
+<div id="vFotos"></div>
+</div>
+
+<button onclick="window.print()">📄 Imprimir / Guardar PDF</button>
+<button onclick="copiar()">Copiar carta</button>
+</section>
+
+<section id="plantillas">
+<h2>🎨 Elige una plantilla</h2>
+<div class="plantillas">
+<button onclick="plantilla('reyes')">👑 Reyes Magos</button>
+<button onclick="plantilla('papa')">🎅 Papá Noel</button>
+<button onclick="plantilla('nieve')">❄️ Navidad</button>
+<button onclick="plantilla('estrella')">⭐ Estrellas</button>
+</div>
+</section>
+
+<section id="deseos">
+<h2>🎁 Mi lista de deseos</h2>
+<input id="deseo" placeholder="¿Qué te gustaría pedir?">
+<button onclick="agregarDeseo()">Añadir deseo</button>
+<ul id="lista"></ul>
+</section>
+
+<section id="magia">
+<h2>✨ Un poco de magia</h2>
+<h3>👑 Melchor, Gaspar y Baltasar</h3>
+<p>Los tres Reyes Magos llenan de ilusión la noche del 5 de enero.</p>
+<h3>🎅 Papá Noel</h3>
+<p>Una de las figuras más conocidas de la Navidad.</p>
+<h3>⏳ Cuenta atrás para Reyes</h3>
+<p id="cuenta"></p>
+</section>
+
+<section id="opinion">
+<h2>💌 ¿Te ha gustado la web?</h2>
+<label>Tu valoración</label>
+<select id="valoracion">
+<option>⭐⭐⭐⭐⭐ Me encanta</option>
+<option>⭐⭐⭐⭐ Muy bien</option>
+<option>⭐⭐⭐ Está bien</option>
+<option>Necesita mejoras</option>
+</select>
+<label>¿Qué cambiarías?</label>
+<textarea id="opinionTexto" placeholder="Escribe tu sugerencia..."></textarea>
+<button onclick="enviarOpinion()">Enviar opinión</button>
+</section>
+
+<footer>
+<p>✦ La Fábrica de Cartas Mágicas ✦</p>
+<p>Hecha con ilusión y magia navideña 💙</p>
+</footer>
+
+<script>
+function actualizar(){
+ let destino=document.getElementById("destino").value;
+ document.getElementById("titulo").textContent="Carta para "+destino;
+ document.getElementById("vSaludo").textContent=document.getElementById("saludo").value;
+ document.getElementById("vMensaje").textContent=document.getElementById("mensaje").value;
+ document.getElementById("vDespedida").textContent=document.getElementById("despedida").value;
+ let nombre=document.getElementById("nombre").value;
+ document.getElementById("vNombre").textContent=nombre?"Con cariño, "+nombre:"";
+}
+function actualizarColor(){
+ document.getElementById("carta").style.background=document.getElementById("color").value;
+}
+function plantilla(tipo){
+ let saludo=document.getElementById("saludo");
+ let mensaje=document.getElementById("mensaje");
+ if(tipo==="reyes"){
+ saludo.value="Queridos Reyes Magos:";
+ mensaje.value="Este año he intentado portarme muy bien. Me gustaría pediros...";
+ }else if(tipo==="papa"){
+ saludo.value="Querido Papá Noel:";
+ mensaje.value="¡Ya llega la Navidad! Estos son mis deseos...";
+ }else if(tipo==="nieve"){
+ saludo.value="Queridos Reyes:";
+ mensaje.value="La Navidad es una época muy especial para mí. Este año...";
+ }else{
+ saludo.value="¡Hola, queridos Reyes!";
+ mensaje.value="Os escribo esta carta llena de ilusión para contaros...";
+ }
+ actualizar();
+}
+function imagenes(event){
+ const archivos=Array.from(event.target.files);
+ archivos.forEach(archivo=>{
+ const lector=new FileReader();
+ lector.onload=e=>{
+ const img=document.createElement("img");
+ img.src=e.target.result;
+ document.getElementById("fotos").appendChild(img);
+ const copia=img.cloneNode();
+ document.getElementById("vFotos").appendChild(copia);
+ };
+ lector.readAsDataURL(archivo);
+ });
+}
+function agregarDeseo(){
+ let campo=document.getElementById("deseo");
+ if(!campo.value.trim())return;
+ let li=document.createElement("li");
+ li.textContent=campo.value+" ";
+ let boton=document.createElement("button");
+ boton.textContent="Eliminar";
+ boton.onclick=()=>li.remove();
+ li.appendChild(boton);
+ document.getElementById("lista").appendChild(li);
+ campo.value="";
+}
+function copiar(){
+ let texto=document.getElementById("carta").innerText;
+ if(navigator.clipboard){
+ navigator.clipboard.writeText(texto).then(()=>alert("¡Carta copiada!"));
+ }else{
+ alert("Selecciona y copia el texto de la carta.");
+ }
+}
+function enviarOpinion(){
+ let valor=document.getElementById("valoracion").value;
+ let opinion=document.getElementById("opinionTexto").value;
+ let asunto=encodeURIComponent("Opinión sobre La Fábrica de Cartas Mágicas");
+ let cuerpo=encodeURIComponent("Valoración: "+valor+"\n\nSugerencia: "+opinion);
+ location.href="mailto:loshermanosespanoles97@gmail.com?subject="+asunto+"&body="+cuerpo;
+}
+function cuenta(){
+ let ahora=new Date();
+ let reyes=new Date(ahora.getFullYear(),0,6);
+ if(ahora>reyes)reyes=new Date(ahora.getFullYear()+1,0,6);
+ let dias=Math.ceil((reyes-ahora)/86400000);
+ document.getElementById("cuenta").textContent="¡Faltan "+dias+" días para Reyes!";
+}
+actualizar();
+cuenta();
+</script>
+</body>
+</html>
